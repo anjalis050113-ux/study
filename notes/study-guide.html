@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Science using Python — Full Study Guide</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--accent:#38bdf8;--accent2:#a78bfa;--text:#e2e8f0;--muted:#94a3b8;--code-bg:#0d1117;--border:#334155;--green:#4ade80;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  .container{max-width:900px;margin:0 auto;padding:1rem 1.5rem 3rem;}
+  a.back{display:inline-block;margin:1rem 0;color:var(--accent);text-decoration:none;font-size:.9rem;}
+  h1{font-size:2rem;text-align:center;margin:1rem 0 .5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{text-align:center;color:var(--muted);margin-bottom:2rem;}
+  nav.toc{background:var(--card);border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:2rem;border:1px solid var(--border);}
+  nav.toc h2{color:var(--accent);font-size:1.1rem;margin-bottom:.6rem;}
+  nav.toc ol{padding-left:1.5rem;}
+  nav.toc li{margin:.3rem 0;}
+  nav.toc a{color:var(--text);text-decoration:none;} nav.toc a:hover{color:var(--accent);}
+  h2.topic{font-size:1.4rem;color:var(--accent);margin:2.5rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--border);}
+  h3{color:var(--accent2);margin:1.2rem 0 .5rem;font-size:1.1rem;}
+  p{color:var(--text);margin-bottom:.8rem;}
+  ul,ol{padding-left:1.5rem;margin-bottom:.8rem;}
+  li{margin:.3rem 0;color:var(--muted);}
+  li strong{color:var(--text);}
+  pre{background:var(--code-bg);padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem;margin-bottom:1rem;color:#c9d1d9;}
+  code{font-family:'Fira Code','Consolas',monospace;}
+  .callout{background:#38bdf810;border-left:4px solid var(--accent);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.92rem;}
+  .callout.warn{background:#fb923c10;border-color:#fb923c;}
+  .callout.tip{background:#4ade8010;border-color:var(--green);}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;}
+  th,td{text-align:left;padding:.5rem .8rem;border:1px solid var(--border);}
+  th{background:var(--card);color:var(--accent);font-weight:600;}
+  td{color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>📘 Data Science using Python — Full Study Guide</h1>
+<p class="subtitle">Topic-by-topic coverage for your viva | Read time ≈ 45–60 min</p>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc">
+<h2>📑 Table of Contents</h2>
+<ol>
+  <li><a href="#t1">Introduction to Data Science</a></li>
+  <li><a href="#t2">Python Fundamentals for Data Science</a></li>
+  <li><a href="#t3">NumPy — Numerical Computing</a></li>
+  <li><a href="#t4">Pandas — Data Manipulation</a></li>
+  <li><a href="#t5">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#t6">Exploratory Data Analysis (EDA)</a></li>
+  <li><a href="#t7">Data Visualization (Matplotlib &amp; Seaborn)</a></li>
+  <li><a href="#t8">Statistics for Data Science</a></li>
+  <li><a href="#t9">Machine Learning Basics</a></li>
+  <li><a href="#t10">Supervised Learning — Regression</a></li>
+  <li><a href="#t11">Supervised Learning — Classification</a></li>
+  <li><a href="#t12">Model Evaluation &amp; Selection</a></li>
+  <li><a href="#t13">Unsupervised Learning (Clustering)</a></li>
+  <li><a href="#t14">Feature Engineering &amp; Selection</a></li>
+</ol>
+</nav>
+
+<!-- TOPIC 1 -->
+<h2 class="topic" id="t1">1. Introduction to Data Science</h2>
+<h3>What is Data Science?</h3>
+<p>Data Science is the interdisciplinary field that uses scientific methods, algorithms, and systems to extract knowledge and insights from structured and unstructured data. It combines <strong>statistics, computer science, and domain knowledge</strong>.</p>
+
+<h3>Data Science Process (CRISP-DM)</h3>
+<ol>
+  <li><strong>Business Understanding</strong> — Define the problem</li>
+  <li><strong>Data Understanding</strong> — Collect &amp; explore data</li>
+  <li><strong>Data Preparation</strong> — Clean, transform, feature engineering</li>
+  <li><strong>Modeling</strong> — Select &amp; train algorithms</li>
+  <li><strong>Evaluation</strong> — Assess model performance</li>
+  <li><strong>Deployment</strong> — Put model into production</li>
+</ol>
+
+<h3>Types of Data</h3>
+<table>
+  <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+  <tr><td>Structured</td><td>Organized in rows/columns</td><td>CSV, SQL tables, Excel</td></tr>
+  <tr><td>Unstructured</td><td>No fixed format</td><td>Text, images, audio, video</td></tr>
+  <tr><td>Semi-structured</td><td>Partially organized</td><td>JSON, XML, HTML</td></tr>
+</table>
+
+<h3>Key Tools in the Python Data Science Stack</h3>
+<ul>
+  <li><strong>NumPy</strong> — Numerical arrays &amp; math</li>
+  <li><strong>Pandas</strong> — Data manipulation &amp; analysis</li>
+  <li><strong>Matplotlib / Seaborn</strong> — Visualization</li>
+  <li><strong>Scikit-learn</strong> — Machine Learning</li>
+  <li><strong>Jupyter / Google Colab</strong> — Interactive notebooks</li>
+</ul>
+
+<!-- TOPIC 2 -->
+<h2 class="topic" id="t2">2. Python Fundamentals for Data Science</h2>
+<h3>Data Types &amp; Structures</h3>
+<pre><code># Numeric
+x = 10        # int
+y = 3.14      # float
+z = 2 + 3j    # complex
+
+# Sequences
+lst = [1, 2, 3]          # list — mutable, ordered
+tup = (1, 2, 3)          # tuple — immutable, ordered
+s   = "hello"            # str — immutable
+
+# Mapping & Set
+d  = {"name": "Anjali", "age": 21}   # dict
+st = {1, 2, 3}                        # set — unique, unordered
+</code></pre>
+
+<h3>Control Flow</h3>
+<pre><code># if-elif-else
+if score >= 90:
+    grade = "A"
+elif score >= 75:
+    grade = "B"
+else:
+    grade = "C"
+
+# for loop
+for item in my_list:
+    print(item)
+
+# while loop
+while count < 10:
+    count += 1
+
+# List comprehension
+evens = [x for x in range(20) if x % 2 == 0]
+</code></pre>
+
+<h3>Functions</h3>
+<pre><code>def calculate_bmi(weight, height):
+    """Calculate Body Mass Index."""
+    return weight / (height ** 2)
+
+# Lambda (anonymous) function
+square = lambda x: x ** 2
+
+# map, filter
+doubled = list(map(lambda x: x*2, [1,2,3]))
+adults  = list(filter(lambda x: x >= 18, ages))
+</code></pre>
+
+<div class="callout tip">💡 <strong>Viva Tip:</strong> Be ready to explain the difference between a list and a tuple (mutability), and when you'd use each.</div>
+
+<!-- TOPIC 3 -->
+<h2 class="topic" id="t3">3. NumPy — Numerical Computing</h2>
+<h3>Why NumPy?</h3>
+<p>NumPy arrays are <strong>faster</strong> than Python lists because they use contiguous memory blocks and are implemented in C. They support <strong>vectorized operations</strong> (no explicit loops needed).</p>
+
+<h3>Array Creation</h3>
+<pre><code>import numpy as np
+
+a = np.array([1, 2, 3, 4])          # from list
+b = np.zeros((3, 4))                 # 3×4 zeros
+c = np.ones((2, 3))                  # 2×3 ones
+d = np.arange(0, 10, 2)              # [0, 2, 4, 6, 8]
+e = np.linspace(0, 1, 5)             # [0, 0.25, 0.5, 0.75, 1]
+f = np.random.rand(3, 3)             # 3×3 random [0,1)
+g = np.eye(3)                        # 3×3 identity matrix
+</code></pre>
+
+<h3>Key Operations</h3>
+<pre><code># Element-wise
+a + b    a - b    a * b    a / b    a ** 2
+
+# Aggregations
+np.sum(a)    np.mean(a)    np.std(a)
+np.min(a)    np.max(a)     np.median(a)
+
+# Reshape
+a.reshape(2, 2)    a.flatten()    a.T  # transpose
+
+# Boolean indexing
+a[a > 3]                   # elements > 3
+np.where(a > 3, a, 0)     # conditional
+</code></pre>
+
+<div class="callout">🔑 <strong>Key Point:</strong> NumPy broadcasting lets you operate on arrays of different shapes (e.g., adding a scalar to a matrix).</div>
+
+<!-- TOPIC 4 -->
+<h2 class="topic" id="t4">4. Pandas — Data Manipulation</h2>
+<h3>Core Data Structures</h3>
+<ul>
+  <li><strong>Series</strong> — 1D labeled array (like a column)</li>
+  <li><strong>DataFrame</strong> — 2D labeled table (like a spreadsheet)</li>
+</ul>
+
+<h3>Loading Data</h3>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data.csv")
+df = pd.read_excel("data.xlsx")
+df = pd.read_json("data.json")
+df = pd.read_sql(query, connection)
+</code></pre>
+
+<h3>Exploring Data</h3>
+<pre><code>df.head(10)          # first 10 rows
+df.tail()            # last 5 rows
+df.shape             # (rows, columns)
+df.info()            # column types, non-null counts
+df.describe()        # count, mean, std, min, 25%, 50%, 75%, max
+df.columns           # column names
+df.dtypes            # data type of each column
+df.isnull().sum()    # count missing values per column
+df.nunique()         # unique values per column
+df["col"].value_counts()  # frequency counts
+</code></pre>
+
+<h3>Selection &amp; Filtering</h3>
+<pre><code># Column selection
+df["age"]                    # single column → Series
+df[["name", "age"]]          # multiple columns → DataFrame
+
+# Row selection
+df.loc[0:5, "name":"age"]    # label-based (inclusive)
+df.iloc[0:5, 0:3]            # position-based (exclusive end)
+
+# Conditional filtering
+df[df["age"] > 25]
+df[(df["age"] > 25) &amp; (df["city"] == "Mumbai")]
+df.query("age > 25 and city == 'Mumbai'")
+</code></pre>
+
+<h3>GroupBy &amp; Aggregation</h3>
+<pre><code># Split-Apply-Combine pattern
+df.groupby("department")["salary"].mean()
+df.groupby("city").agg({"salary": ["mean","max"], "age": "median"})
+
+# Pivot table
+pd.pivot_table(df, values="salary", index="dept",
+               columns="gender", aggfunc="mean")
+
+# Cross tabulation
+pd.crosstab(df["dept"], df["gender"])
+</code></pre>
+
+<div class="callout tip">💡 <strong>Viva Tip:</strong> Know the difference between <code>loc</code> (label-based, inclusive) and <code>iloc</code> (position-based, exclusive end).</div>
+
+<!-- TOPIC 5 -->
+<h2 class="topic" id="t5">5. Data Cleaning &amp; Preprocessing</h2>
+<h3>Handling Missing Data</h3>
+<pre><code># Detect
+df.isnull().sum()           # count per column
+df.isnull().sum().sum()     # total missing
+
+# Remove
+df.dropna()                 # drop rows with ANY NaN
+df.dropna(subset=["age"])   # drop only if age is NaN
+df.dropna(thresh=3)         # keep rows with at least 3 non-NaN
+
+# Fill / Impute
+df["age"].fillna(df["age"].mean(), inplace=True)   # mean imputation
+df["city"].fillna(df["city"].mode()[0], inplace=True) # mode for categorical
+df.fillna(method="ffill")  # forward fill
+df.fillna(method="bfill")  # backward fill
+</code></pre>
+
+<h3>Handling Duplicates</h3>
+<pre><code>df.duplicated().sum()              # count duplicates
+df.drop_duplicates(inplace=True)   # remove duplicates
+</code></pre>
+
+<h3>Data Type Conversion</h3>
+<pre><code>df["age"] = df["age"].astype(int)
+df["date"] = pd.to_datetime(df["date"])
+df["price"] = pd.to_numeric(df["price"], errors="coerce")
+</code></pre>
+
+<h3>Encoding Categorical Variables</h3>
+<pre><code># One-Hot Encoding (creates dummy columns)
+df = pd.get_dummies(df, columns=["city"], drop_first=True)
+
+# Label Encoding (maps to integers)
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df["city_encoded"] = le.fit_transform(df["city"])
+</code></pre>
+
+<h3>Feature Scaling</h3>
+<pre><code>from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Standardization (mean=0, std=1) — best for most ML algorithms
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Normalization (0 to 1 range) — good for distance-based algorithms
+scaler = MinMaxScaler()
+X_norm = scaler.fit_transform(X)
+</code></pre>
+
+<div class="callout warn">⚠️ <strong>Common Mistake:</strong> Always <code>fit_transform</code> on training data and only <code>transform</code> on test data to avoid data leakage.</div>
+
+<!-- TOPIC 6 -->
+<h2 class="topic" id="t6">6. Exploratory Data Analysis (EDA)</h2>
+<h3>What is EDA?</h3>
+<p>EDA is the process of examining datasets to summarize their main characteristics, often using visual methods. The goal is to <strong>understand the data before modeling</strong>.</p>
+
+<h3>Steps in EDA</h3>
+<ol>
+  <li><strong>Shape &amp; structure</strong> — <code>df.shape</code>, <code>df.info()</code>, <code>df.dtypes</code></li>
+  <li><strong>Summary statistics</strong> — <code>df.describe()</code></li>
+  <li><strong>Missing values</strong> — <code>df.isnull().sum()</code></li>
+  <li><strong>Univariate analysis</strong> — Histograms, boxplots, value_counts</li>
+  <li><strong>Bivariate analysis</strong> — Scatter plots, correlation, groupby</li>
+  <li><strong>Multivariate analysis</strong> — Pairplot, heatmap</li>
+  <li><strong>Outlier detection</strong> — IQR method, boxplots</li>
+</ol>
+
+<h3>Outlier Detection (IQR Method)</h3>
+<pre><code>Q1 = df["col"].quantile(0.25)
+Q3 = df["col"].quantile(0.75)
+IQR = Q3 - Q1
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+outliers = df[(df["col"] < lower) | (df["col"] > upper)]
+df_clean = df[(df["col"] >= lower) &amp; (df["col"] <= upper)]
+</code></pre>
+
+<h3>Correlation Analysis</h3>
+<pre><code>corr = df.corr()             # Pearson correlation matrix
+print(corr["target"].sort_values(ascending=False))  # which features correlate most with target
+</code></pre>
+
+<div class="callout">🔑 <strong>Key Point:</strong> Correlation measures linear relationships only. Two variables can have a strong non-linear relationship but low correlation.</div>
+
+<!-- TOPIC 7 -->
+<h2 class="topic" id="t7">7. Data Visualization (Matplotlib &amp; Seaborn)</h2>
+
+<h3>When to Use Which Plot</h3>
+<table>
+  <tr><th>Goal</th><th>Plot Type</th><th>Code</th></tr>
+  <tr><td>Distribution of 1 variable</td><td>Histogram / KDE</td><td><code>sns.histplot()</code></td></tr>
+  <tr><td>Compare categories</td><td>Bar chart</td><td><code>plt.bar()</code> / <code>sns.countplot()</code></td></tr>
+  <tr><td>Relationship between 2 vars</td><td>Scatter plot</td><td><code>plt.scatter()</code> / <code>sns.scatterplot()</code></td></tr>
+  <tr><td>Detect outliers</td><td>Box plot</td><td><code>sns.boxplot()</code></td></tr>
+  <tr><td>Correlation overview</td><td>Heatmap</td><td><code>sns.heatmap(df.corr())</code></td></tr>
+  <tr><td>All pairwise relationships</td><td>Pair plot</td><td><code>sns.pairplot(df)</code></td></tr>
+  <tr><td>Trend over time</td><td>Line plot</td><td><code>plt.plot()</code></td></tr>
+  <tr><td>Proportions</td><td>Pie chart</td><td><code>plt.pie()</code></td></tr>
+</table>
+
+<h3>Matplotlib Essentials</h3>
+<pre><code>import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+axes[0].hist(df["age"], bins=20, color="skyblue", edgecolor="black")
+axes[0].set_title("Age Distribution")
+axes[0].set_xlabel("Age")
+
+axes[1].scatter(df["exp"], df["salary"], alpha=0.6)
+axes[1].set_title("Experience vs Salary")
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+
+<h3>Seaborn Essentials</h3>
+<pre><code>import seaborn as sns
+
+# Heatmap of correlations
+plt.figure(figsize=(10, 8))
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm", fmt=".2f")
+plt.title("Correlation Matrix")
+plt.show()
+
+# Pairplot
+sns.pairplot(df, hue="species", diag_kind="kde")
+plt.show()
+</code></pre>
+
+<!-- TOPIC 8 -->
+<h2 class="topic" id="t8">8. Statistics for Data Science</h2>
+
+<h3>Descriptive Statistics</h3>
+<table>
+  <tr><th>Measure</th><th>What It Tells You</th><th>Python</th></tr>
+  <tr><td>Mean</td><td>Average value</td><td><code>df["col"].mean()</code></td></tr>
+  <tr><td>Median</td><td>Middle value (robust to outliers)</td><td><code>df["col"].median()</code></td></tr>
+  <tr><td>Mode</td><td>Most frequent value</td><td><code>df["col"].mode()</code></td></tr>
+  <tr><td>Std Dev</td><td>Spread around mean</td><td><code>df["col"].std()</code></td></tr>
+  <tr><td>Variance</td><td>Squared spread</td><td><code>df["col"].var()</code></td></tr>
+  <tr><td>Skewness</td><td>Asymmetry of distribution</td><td><code>df["col"].skew()</code></td></tr>
+  <tr><td>Kurtosis</td><td>Tailedness of distribution</td><td><code>df["col"].kurt()</code></td></tr>
+</table>
+
+<h3>Normal Distribution</h3>
+<p>A bell-shaped, symmetric distribution where ~68% of data falls within ±1σ, ~95% within ±2σ, and ~99.7% within ±3σ. Many statistical tests assume normality.</p>
+
+<h3>Correlation vs Causation</h3>
+<p><strong>Correlation</strong> means two variables move together. <strong>Causation</strong> means one variable directly affects the other. <em>Correlation does NOT imply causation!</em></p>
+
+<h3>Hypothesis Testing (Conceptual)</h3>
+<ul>
+  <li><strong>Null Hypothesis (H₀)</strong> — No effect / no difference</li>
+  <li><strong>Alternative Hypothesis (H₁)</strong> — There IS an effect</li>
+  <li><strong>p-value</strong> — Probability of observing results assuming H₀ is true. If p &lt; 0.05, reject H₀.</li>
+  <li><strong>Type I Error</strong> — Rejecting H₀ when it's true (false positive)</li>
+  <li><strong>Type II Error</strong> — Failing to reject H₀ when it's false (false negative)</li>
+</ul>
+
+<!-- TOPIC 9 -->
+<h2 class="topic" id="t9">9. Machine Learning Basics</h2>
+
+<h3>What is Machine Learning?</h3>
+<p>ML is a subset of AI where algorithms learn patterns from data without being explicitly programmed. The model improves its performance as it sees more data.</p>
+
+<h3>Types of Machine Learning</h3>
+<table>
+  <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+  <tr><td>Supervised</td><td>Learns from labeled data (input→output)</td><td>Regression, Classification</td></tr>
+  <tr><td>Unsupervised</td><td>Finds patterns in unlabeled data</td><td>Clustering, Dimensionality Reduction</td></tr>
+  <tr><td>Reinforcement</td><td>Learns through rewards &amp; penalties</td><td>Game AI, Robotics</td></tr>
+</table>
+
+<h3>Supervised Learning</h3>
+<ul>
+  <li><strong>Regression</strong> — Predict a continuous value (e.g., house price, salary)</li>
+  <li><strong>Classification</strong> — Predict a category/class (e.g., spam/not spam, disease/no disease)</li>
+</ul>
+
+<h3>The ML Workflow</h3>
+<pre><code>1. Collect data
+2. Clean &amp; preprocess (handle missing, encode, scale)
+3. Split into train/test  (typically 80/20)
+4. Choose an algorithm
+5. Train the model  →  model.fit(X_train, y_train)
+6. Predict           →  y_pred = model.predict(X_test)
+7. Evaluate          →  accuracy, MSE, R², etc.
+8. Tune hyperparameters (GridSearchCV)
+9. Deploy
+</code></pre>
+
+<h3>Train-Test Split</h3>
+<pre><code>from sklearn.model_selection import train_test_split
+
+X = df.drop("target", axis=1)   # features
+y = df["target"]                  # label
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+</code></pre>
+
+<div class="callout">🔑 <strong>Key Point:</strong> <code>random_state=42</code> ensures reproducibility — you get the same split every time.</div>
+
+<!-- TOPIC 10 -->
+<h2 class="topic" id="t10">10. Supervised Learning — Regression</h2>
+
+<h3>Linear Regression</h3>
+<p>Finds the best-fit line: <strong>y = mx + b</strong> (simple) or <strong>y = b₀ + b₁x₁ + b₂x₂ + ...</strong> (multiple). It minimizes the <strong>sum of squared residuals</strong> (Ordinary Least Squares).</p>
+
+<pre><code>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+print("Coefficients:", model.coef_)
+print("Intercept:", model.intercept_)
+
+y_pred = model.predict(X_test)
+</code></pre>
+
+<h3>Regression Metrics</h3>
+<pre><code>from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+
+mse  = mean_squared_error(y_test, y_pred)
+rmse = mse ** 0.5
+mae  = mean_absolute_error(y_test, y_pred)
+r2   = r2_score(y_test, y_pred)
+
+print(f"MSE: {mse:.2f}, RMSE: {rmse:.2f}, MAE: {mae:.2f}, R²: {r2:.2f}")
+</code></pre>
+
+<table>
+  <tr><th>Metric</th><th>Formula</th><th>Interpretation</th></tr>
+  <tr><td>MSE</td><td>Σ(y − ŷ)² / n</td><td>Average squared error (penalizes large errors)</td></tr>
+  <tr><td>RMSE</td><td>√MSE</td><td>Same units as target</td></tr>
+  <tr><td>MAE</td><td>Σ|y − ŷ| / n</td><td>Average absolute error (robust to outliers)</td></tr>
+  <tr><td>R²</td><td>1 − SS_res/SS_tot</td><td>0 to 1 — how much variance explained</td></tr>
+</table>
+
+<h3>Assumptions of Linear Regression</h3>
+<ol>
+  <li>Linear relationship between X and y</li>
+  <li>No multicollinearity (features shouldn't be highly correlated with each other)</li>
+  <li>Homoscedasticity (constant variance of residuals)</li>
+  <li>Normally distributed residuals</li>
+  <li>Independent observations</li>
+</ol>
+
+<!-- TOPIC 11 -->
+<h2 class="topic" id="t11">11. Supervised Learning — Classification</h2>
+
+<h3>Logistic Regression</h3>
+<p>Despite the name, it's a <strong>classification</strong> algorithm. It uses the sigmoid function to output probabilities between 0 and 1. Decision boundary at 0.5.</p>
+<pre><code>from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+</code></pre>
+
+<h3>Decision Tree</h3>
+<p>Splits data recursively based on feature values. Easy to interpret. Prone to <strong>overfitting</strong> if not pruned.</p>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier(max_depth=5, random_state=42)
+model.fit(X_train, y_train)
+</code></pre>
+
+<h3>Random Forest</h3>
+<p>An <strong>ensemble</strong> of many decision trees. Each tree trains on a random subset of data (bagging). Final prediction = majority vote. Reduces overfitting compared to a single tree.</p>
+<pre><code>from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+</code></pre>
+
+<h3>K-Nearest Neighbors (KNN)</h3>
+<p>Classifies a data point based on the majority class of its <strong>k nearest neighbors</strong>. Distance-based — feature scaling is important.</p>
+<pre><code>from sklearn.neighbors import KNeighborsClassifier
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+</code></pre>
+
+<h3>Support Vector Machine (SVM)</h3>
+<p>Finds the <strong>hyperplane</strong> that best separates classes with maximum margin. Can use kernel trick for non-linear boundaries.</p>
+<pre><code>from sklearn.svm import SVC
+
+model = SVC(kernel="rbf", C=1.0)
+model.fit(X_train, y_train)
+</code></pre>
+
+<h3>Classification Metrics</h3>
+<pre><code>from sklearn.metrics import (accuracy_score, precision_score,
+    recall_score, f1_score, confusion_matrix, classification_report)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+</code></pre>
+
+<table>
+  <tr><th>Metric</th><th>Formula</th><th>When to Use</th></tr>
+  <tr><td>Accuracy</td><td>(TP+TN)/(TP+TN+FP+FN)</td><td>Balanced classes</td></tr>
+  <tr><td>Precision</td><td>TP/(TP+FP)</td><td>When false positives are costly (spam)</td></tr>
+  <tr><td>Recall</td><td>TP/(TP+FN)</td><td>When false negatives are costly (disease)</td></tr>
+  <tr><td>F1 Score</td><td>2·(P·R)/(P+R)</td><td>Balance precision &amp; recall</td></tr>
+</table>
+
+<h3>Confusion Matrix</h3>
+<pre><code>                  Predicted
+                  Pos    Neg
+Actual  Pos  →   TP     FN
+        Neg  →   FP     TN
+</code></pre>
+
+<!-- TOPIC 12 -->
+<h2 class="topic" id="t12">12. Model Evaluation &amp; Selection</h2>
+
+<h3>Overfitting vs Underfitting</h3>
+<table>
+  <tr><th></th><th>Underfitting</th><th>Good Fit</th><th>Overfitting</th></tr>
+  <tr><td>Train accuracy</td><td>Low</td><td>High</td><td>Very high</td></tr>
+  <tr><td>Test accuracy</td><td>Low</td><td>High</td><td>Low</td></tr>
+  <tr><td>Bias</td><td>High</td><td>Low</td><td>Low</td></tr>
+  <tr><td>Variance</td><td>Low</td><td>Low</td><td>High</td></tr>
+</table>
+
+<h3>Bias-Variance Trade-off</h3>
+<ul>
+  <li><strong>Bias</strong> — Error from wrong assumptions (model too simple)</li>
+  <li><strong>Variance</strong> — Error from sensitivity to training data (model too complex)</li>
+  <li>Goal: Find the sweet spot where total error (bias + variance) is minimized.</li>
+</ul>
+
+<h3>Cross-Validation</h3>
+<pre><code>from sklearn.model_selection import cross_val_score
+
+scores = cross_val_score(model, X, y, cv=5, scoring="accuracy")
+print(f"Mean: {scores.mean():.3f}, Std: {scores.std():.3f}")
+</code></pre>
+<p><strong>K-Fold CV</strong> splits data into k folds, trains on k−1, tests on 1, repeats k times. Gives a more reliable estimate than a single train-test split.</p>
+
+<h3>Hyperparameter Tuning</h3>
+<pre><code>from sklearn.model_selection import GridSearchCV
+
+param_grid = {"n_estimators": [50,100,200], "max_depth": [3,5,10]}
+grid = GridSearchCV(RandomForestClassifier(), param_grid, cv=5)
+grid.fit(X_train, y_train)
+print("Best params:", grid.best_params_)
+print("Best score:", grid.best_score_)
+</code></pre>
+
+<!-- TOPIC 13 -->
+<h2 class="topic" id="t13">13. Unsupervised Learning (Clustering)</h2>
+
+<h3>K-Means Clustering</h3>
+<p>Partitions data into <strong>k clusters</strong> by minimizing within-cluster variance. You must choose k.</p>
+<pre><code>from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=3, random_state=42)
+kmeans.fit(X)
+labels = kmeans.labels_
+centroids = kmeans.cluster_centers_
+</code></pre>
+
+<h3>Elbow Method (Choosing k)</h3>
+<pre><code>inertias = []
+for k in range(1, 11):
+    km = KMeans(n_clusters=k, random_state=42)
+    km.fit(X)
+    inertias.append(km.inertia_)
+
+plt.plot(range(1,11), inertias, marker='o')
+plt.xlabel("k"); plt.ylabel("Inertia")
+plt.title("Elbow Method"); plt.show()
+# Pick k at the "elbow" where inertia stops dropping significantly
+</code></pre>
+
+<h3>Hierarchical Clustering</h3>
+<p>Builds a tree (dendrogram) of clusters. Two approaches:</p>
+<ul>
+  <li><strong>Agglomerative</strong> (bottom-up) — start with each point as a cluster, merge</li>
+  <li><strong>Divisive</strong> (top-down) — start with one cluster, split</li>
+</ul>
+
+<!-- TOPIC 14 -->
+<h2 class="topic" id="t14">14. Feature Engineering &amp; Selection</h2>
+
+<h3>Feature Engineering</h3>
+<ul>
+  <li>Creating new features from existing ones (e.g., BMI from weight &amp; height)</li>
+  <li>Extracting date parts: year, month, day, day_of_week</li>
+  <li>Binning continuous variables into categories</li>
+  <li>Log transformation to reduce skewness</li>
+</ul>
+
+<h3>Feature Selection Methods</h3>
+<ul>
+  <li><strong>Correlation analysis</strong> — Drop features with low correlation to target</li>
+  <li><strong>Feature importance</strong> from tree-based models</li>
+  <li><strong>Variance threshold</strong> — Remove low-variance features</li>
+</ul>
+
+<pre><code># Feature importance from Random Forest
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X_train, y_train)
+
+importances = pd.Series(model.feature_importances_, index=X.columns)
+importances.sort_values(ascending=False).plot(kind="barh")
+plt.title("Feature Importance")
+plt.show()
+</code></pre>
+
+<div class="callout tip">💡 <strong>Final Viva Tip:</strong> Don't just memorize — understand WHY. If the prof asks "Why did you choose Random Forest?", say "Because it reduces overfitting compared to a single decision tree by averaging multiple trees trained on different subsets of data."</div>
+
+<p style="text-align:center;color:var(--muted);margin:3rem 0 1rem;font-size:.9rem;">📘 End of Study Guide — Now head to the <a href="../viva-qa/question-bank.html" style="color:var(--accent);">Viva Q&amp;A Bank</a> to test yourself!</p>
+</div>
+</body>
+</html>

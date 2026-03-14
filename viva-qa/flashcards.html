@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flashcards — Data Science using Python</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--accent:#fb923c;--accent2:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--green:#4ade80;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+  a.back{display:inline-block;margin:1rem;color:var(--accent);text-decoration:none;font-size:.9rem;align-self:flex-start;padding-left:1rem;}
+  h1{font-size:1.8rem;text-align:center;margin:.5rem 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{text-align:center;color:var(--muted);margin-bottom:1rem;font-size:.95rem;}
+  .progress{text-align:center;color:var(--muted);font-size:.9rem;margin:.5rem 0;}
+  .progress .score{color:var(--green);font-weight:700;}
+  .card-area{perspective:1000px;width:90%;max-width:600px;height:320px;margin:1rem auto;cursor:pointer;}
+  .card-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .card-area.flipped .card-inner{transform:rotateY(180deg);}
+  .card-front,.card-back{position:absolute;top:0;left:0;width:100%;height:100%;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;border:1px solid var(--border);}
+  .card-front{background:var(--card);}
+  .card-front .label{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+  .card-front .question{font-size:1.15rem;line-height:1.6;}
+  .card-front .hint{color:var(--muted);font-size:.8rem;margin-top:1.5rem;}
+  .card-back{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);transform:rotateY(180deg);}
+  .card-back .label{color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+  .card-back .answer{font-size:1rem;line-height:1.6;color:var(--muted);}
+  .card-back .answer strong{color:var(--text);}
+  .controls{display:flex;gap:1rem;margin:1rem auto;justify-content:center;flex-wrap:wrap;}
+  .controls button{padding:.6rem 1.4rem;border-radius:10px;border:none;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;}
+  .btn-prev{background:var(--card);color:var(--text);border:1px solid var(--border);}
+  .btn-prev:hover{background:#334155;}
+  .btn-next{background:var(--accent2);color:#0f172a;}
+  .btn-next:hover{background:#7dd3fc;}
+  .btn-knew{background:var(--green);color:#0f172a;}
+  .btn-knew:hover{background:#86efac;}
+  .btn-shuffle{background:var(--accent);color:#0f172a;}
+  .btn-shuffle:hover{background:#fdba74;}
+  .category-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:.5rem 1rem;}
+  .category-bar button{padding:.3rem .8rem;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:.8rem;transition:all .2s;}
+  .category-bar button:hover,.category-bar button.active{background:var(--accent);color:#0f172a;border-color:var(--accent);}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>🃏 Interactive Flashcards</h1>
+<p class="subtitle">Click a card to flip it. Test yourself with active recall!</p>
+
+<div class="category-bar" id="catBar"></div>
+<div class="progress" id="progress"></div>
+
+<div class="card-area" id="cardArea" onclick="flipCard()">
+  <div class="card-inner" id="cardInner">
+    <div class="card-front">
+      <div class="label" id="frontLabel">Question</div>
+      <div class="question" id="frontQ"></div>
+      <div class="hint">Click to reveal answer</div>
+    </div>
+    <div class="card-back">
+      <div class="label">Answer</div>
+      <div class="answer" id="backA"></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-prev" onclick="prevCard()">← Previous</button>
+  <button class="btn-knew" onclick="markKnew()">✓ I Knew This</button>
+  <button class="btn-next" onclick="nextCard()">Next →</button>
+  <button class="btn-shuffle" onclick="shuffleCards()">🔀 Shuffle</button>
+</div>
+
+<script>
+const allCards = [
+  // Python
+  {cat:"Python", q:"What is the difference between a list and a tuple?", a:"<strong>List</strong> = mutable, uses []. <strong>Tuple</strong> = immutable, uses (). Tuples are faster and can be dict keys."},
+  {cat:"Python", q:"What is a lambda function?", a:"A small <strong>anonymous function</strong>: <code>lambda x: x**2</code>. Used with map(), filter(), apply()."},
+  {cat:"Python", q:"What is a list comprehension?", a:"Concise list creation: <code>[x**2 for x in range(10) if x%2==0]</code>. Replaces multi-line loops."},
+  {cat:"Python", q:"What is the difference between a set and a list?", a:"<strong>Set</strong> = unordered, unique elements, uses {}. <strong>List</strong> = ordered, allows duplicates, uses []."},
+  {cat:"Python", q:"What are *args and **kwargs?", a:"<strong>*args</strong> = variable positional arguments (tuple). <strong>**kwargs</strong> = variable keyword arguments (dict)."},
+  // NumPy
+  {cat:"NumPy", q:"Why is NumPy faster than Python lists?", a:"<strong>Contiguous memory</strong>, C implementation, <strong>vectorized operations</strong>. No per-element Python overhead."},
+  {cat:"NumPy", q:"What is broadcasting?", a:"Allows operations on arrays of <strong>different shapes</strong>. Smaller array is stretched to match the larger. E.g., array + scalar."},
+  {cat:"NumPy", q:"What does reshape() do?", a:"Changes array shape without changing data. <code>np.arange(6).reshape(2,3)</code> → 2×3 matrix. Total elements must stay the same."},
+  {cat:"NumPy", q:"How do you create a random array?", a:"<code>np.random.rand(3,4)</code> → 3×4 array of random floats [0,1). <code>np.random.randint(0,10,size=(3,3))</code> for integers."},
+  // Pandas
+  {cat:"Pandas", q:"Series vs DataFrame?", a:"<strong>Series</strong> = 1D (one column). <strong>DataFrame</strong> = 2D (table). A DataFrame is a collection of Series."},
+  {cat:"Pandas", q:"loc vs iloc?", a:"<strong>loc</strong> = label-based, inclusive end. <strong>iloc</strong> = position-based, exclusive end. Remember: loc = Labels, iloc = Integer position."},
+  {cat:"Pandas", q:"How to handle missing values?", a:"Detect: <code>isnull().sum()</code>. Drop: <code>dropna()</code>. Fill: <code>fillna(mean/median/mode)</code>."},
+  {cat:"Pandas", q:"What does groupby() do?", a:"<strong>Split-Apply-Combine</strong>: splits data by column values, applies aggregation (mean, sum, count), combines results."},
+  {cat:"Pandas", q:"What is value_counts()?", a:"Returns <strong>frequency of each unique value</strong> in a Series, sorted descending. Great for quick distribution check."},
+  {cat:"Pandas", q:"How to encode categorical variables?", a:"<strong>One-hot</strong>: <code>pd.get_dummies()</code> (creates dummy columns). <strong>Label</strong>: <code>LabelEncoder()</code> (maps to integers)."},
+  // Visualization
+  {cat:"Visualization", q:"Histogram vs Bar Chart?", a:"<strong>Histogram</strong> = continuous data, bins, bars touch. <strong>Bar chart</strong> = categorical data, bars have gaps."},
+  {cat:"Visualization", q:"What does a heatmap show?", a:"Visualizes a <strong>correlation matrix</strong> using colors. Brighter/darker = stronger correlation. Made with <code>sns.heatmap()</code>."},
+  {cat:"Visualization", q:"What does a boxplot show?", a:"<strong>Median</strong>, <strong>Q1/Q3</strong> (box), <strong>whiskers</strong> (1.5×IQR), and <strong>outliers</strong> (dots beyond whiskers)."},
+  {cat:"Visualization", q:"Matplotlib vs Seaborn?", a:"<strong>Matplotlib</strong> = low-level, verbose, customizable. <strong>Seaborn</strong> = high-level, prettier, built on matplotlib."},
+  // Statistics
+  {cat:"Statistics", q:"Mean vs Median — when to use which?", a:"Use <strong>mean</strong> for symmetric data. Use <strong>median</strong> for skewed data or data with outliers (median is robust)."},
+  {cat:"Statistics", q:"What is standard deviation?", a:"Measures <strong>spread around the mean</strong>. σ = √(Σ(x−μ)²/n). Low σ = tight cluster. High σ = spread out."},
+  {cat:"Statistics", q:"Correlation range and meaning?", a:"Range: <strong>−1 to +1</strong>. +1 = perfect positive, −1 = perfect negative, 0 = no linear relationship. Does NOT imply causation."},
+  {cat:"Statistics", q:"What is a p-value?", a:"Probability of seeing results assuming null hypothesis is true. <strong>p < 0.05</strong> → reject null → statistically significant."},
+  {cat:"Statistics", q:"Normal distribution — 68-95-99.7 rule?", a:"<strong>68%</strong> within ±1σ, <strong>95%</strong> within ±2σ, <strong>99.7%</strong> within ±3σ from the mean. Bell-shaped, symmetric."},
+  // Machine Learning
+  {cat:"ML", q:"Supervised vs Unsupervised?", a:"<strong>Supervised</strong> = labeled data (regression, classification). <strong>Unsupervised</strong> = no labels (clustering, dimensionality reduction)."},
+  {cat:"ML", q:"Regression vs Classification?", a:"<strong>Regression</strong> = continuous output (price, temperature). <strong>Classification</strong> = categorical output (spam/not, yes/no)."},
+  {cat:"ML", q:"What is overfitting?", a:"Model <strong>memorizes training data</strong>, fails on new data. High train accuracy, low test accuracy. Fix: regularization, more data, simpler model."},
+  {cat:"ML", q:"What is the bias-variance tradeoff?", a:"<strong>Bias</strong> = too simple (underfit). <strong>Variance</strong> = too complex (overfit). Goal: minimize total error by balancing both."},
+  {cat:"ML", q:"What is Random Forest?", a:"<strong>Ensemble of decision trees</strong>. Each tree trained on random subset (bagging). Final answer = majority vote/average. Reduces overfitting."},
+  {cat:"ML", q:"Precision vs Recall?", a:"<strong>Precision</strong> = TP/(TP+FP) — correct among predicted positive. <strong>Recall</strong> = TP/(TP+FN) — caught among actual positive."},
+  {cat:"ML", q:"What is R² score?", a:"Proportion of <strong>variance explained</strong> by the model. Range 0–1 (higher = better). R²=0.85 means model explains 85% of variance."},
+  {cat:"ML", q:"What is K-Means?", a:"Unsupervised clustering: (1) pick k centroids, (2) assign points to nearest, (3) recalculate centroids, (4) repeat. Use <strong>Elbow Method</strong> for k."},
+  {cat:"ML", q:"What is cross-validation?", a:"<strong>K-Fold CV</strong>: split into k parts, train on k−1, test on 1, repeat k times. More reliable than single train-test split."},
+  {cat:"ML", q:"What is feature scaling?", a:"Normalize features to similar range. <strong>StandardScaler</strong> (Z-score, mean=0, std=1). <strong>MinMaxScaler</strong> (0 to 1). Essential for KNN, SVM."},
+  {cat:"ML", q:"What is data leakage?", a:"Test data info leaks into training. Example: scaling ALL data before split. Always <strong>fit on train, transform on test</strong>."},
+  {cat:"ML", q:"What is a confusion matrix?", a:"Table: <strong>TP</strong> (correct +), <strong>TN</strong> (correct −), <strong>FP</strong> (false alarm), <strong>FN</strong> (missed positive). Used for classification evaluation."},
+  {cat:"ML", q:"Logistic Regression — regression or classification?", a:"Despite the name, it's <strong>classification</strong>! Uses sigmoid function to output probability (0–1). Threshold at 0.5."},
+  {cat:"ML", q:"Ridge vs Lasso?", a:"Both are regularization. <strong>Ridge (L2)</strong> = shrinks coefficients. <strong>Lasso (L1)</strong> = can make coefficients exactly 0 → feature selection."},
+];
+
+let cards = [...allCards];
+let currentIndex = 0;
+let knewCount = 0;
+let activeCat = 'All';
+
+// Build category buttons
+const cats = ['All', ...new Set(allCards.map(c => c.cat))];
+const catBar = document.getElementById('catBar');
+cats.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.textContent = cat;
+  if (cat === 'All') btn.classList.add('active');
+  btn.onclick = () => {
+    activeCat = cat;
+    catBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cards = cat === 'All' ? [...allCards] : allCards.filter(c => c.cat === cat);
+    currentIndex = 0;
+    knewCount = 0;
+    showCard();
+  };
+  catBar.appendChild(btn);
+});
+
+function showCard() {
+  const card = cards[currentIndex];
+  document.getElementById('frontLabel').textContent = card.cat + ' — Question';
+  document.getElementById('frontQ').textContent = card.q;
+  document.getElementById('backA').innerHTML = card.a;
+  document.getElementById('cardArea').classList.remove('flipped');
+  document.getElementById('progress').innerHTML = 
+    `Card ${currentIndex + 1} of ${cards.length} &nbsp;|&nbsp; <span class="score">✓ ${knewCount} known</span>`;
+}
+
+function flipCard() {
+  document.getElementById('cardArea').classList.toggle('flipped');
+}
+
+function nextCard() {
+  currentIndex = (currentIndex + 1) % cards.length;
+  showCard();
+}
+
+function prevCard() {
+  currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+  showCard();
+}
+
+function markKnew() {
+  knewCount++;
+  nextCard();
+}
+
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  currentIndex = 0;
+  knewCount = 0;
+  showCard();
+}
+
+showCard();
+</script>
+</body>
+</html>

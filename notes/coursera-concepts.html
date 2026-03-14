@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coursera Data Science Concepts — Viva Notes</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--accent:#a78bfa;--accent2:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--code-bg:#0d1117;--border:#334155;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  .container{max-width:900px;margin:0 auto;padding:1rem 1.5rem 3rem;}
+  a.back{display:inline-block;margin:1rem 0;color:var(--accent);text-decoration:none;font-size:.9rem;}
+  h1{font-size:2rem;text-align:center;margin:1rem 0 .5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{text-align:center;color:var(--muted);margin-bottom:2rem;}
+  h2{font-size:1.3rem;color:var(--accent);margin:2rem 0 .8rem;padding-top:.8rem;border-top:1px solid var(--border);}
+  h3{color:var(--accent2);margin:1rem 0 .4rem;font-size:1.05rem;}
+  p{margin-bottom:.7rem;}
+  ul,ol{padding-left:1.5rem;margin-bottom:.7rem;}
+  li{margin:.25rem 0;color:var(--muted);}
+  li strong{color:var(--text);}
+  pre{background:var(--code-bg);padding:.7rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem;margin-bottom:1rem;color:#c9d1d9;}
+  code{font-family:'Fira Code','Consolas',monospace;}
+  .callout{background:#a78bfa10;border-left:4px solid var(--accent);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.92rem;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;}
+  th,td{text-align:left;padding:.5rem .8rem;border:1px solid var(--border);}
+  th{background:var(--card);color:var(--accent);font-weight:600;}
+  td{color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>🎥 Coursera — Data Science Concepts</h1>
+<p class="subtitle">Key theoretical concepts from IBM / Coursera Data Science with Python courses</p>
+
+<!-- 1 -->
+<h2>1. What Data Scientists Do</h2>
+<p>Data scientists use data to <strong>find patterns, build predictive models, and communicate insights</strong> to stakeholders. They work at the intersection of statistics, programming, and domain expertise.</p>
+
+<h3>Key Roles in a Data Team</h3>
+<table>
+  <tr><th>Role</th><th>Focus</th></tr>
+  <tr><td>Data Analyst</td><td>Descriptive analytics, dashboards, SQL, Excel</td></tr>
+  <tr><td>Data Engineer</td><td>ETL pipelines, databases, infrastructure</td></tr>
+  <tr><td>Data Scientist</td><td>Predictive modeling, ML, statistical analysis</td></tr>
+  <tr><td>ML Engineer</td><td>Deploying &amp; scaling models in production</td></tr>
+</table>
+
+<!-- 2 -->
+<h2>2. Data Science Methodology (CRISP-DM)</h2>
+<p>The <strong>Cross-Industry Standard Process for Data Mining</strong> is the most widely used methodology:</p>
+<ol>
+  <li><strong>Business Understanding</strong> — What problem are we solving?</li>
+  <li><strong>Analytic Approach</strong> — What type of analysis? (descriptive, predictive, prescriptive)</li>
+  <li><strong>Data Requirements</strong> — What data do we need?</li>
+  <li><strong>Data Collection</strong> — Gather data from sources</li>
+  <li><strong>Data Understanding</strong> — EDA, summarize, visualize</li>
+  <li><strong>Data Preparation</strong> — Clean, transform, feature engineer</li>
+  <li><strong>Modeling</strong> — Build &amp; train models</li>
+  <li><strong>Evaluation</strong> — Does the model answer the question?</li>
+  <li><strong>Deployment</strong> — Make the model available</li>
+  <li><strong>Feedback</strong> — Monitor, retrain, improve</li>
+</ol>
+
+<div class="callout">🎯 <strong>Viva Favourite:</strong> "Explain the Data Science Methodology" — Walk through the CRISP-DM steps with a real example (e.g., predicting customer churn).</div>
+
+<!-- 3 -->
+<h2>3. Types of Analytics</h2>
+<table>
+  <tr><th>Type</th><th>Question</th><th>Example</th></tr>
+  <tr><td>Descriptive</td><td>What happened?</td><td>Monthly sales report</td></tr>
+  <tr><td>Diagnostic</td><td>Why did it happen?</td><td>Why did sales drop in March?</td></tr>
+  <tr><td>Predictive</td><td>What will happen?</td><td>Forecast next quarter's revenue</td></tr>
+  <tr><td>Prescriptive</td><td>What should we do?</td><td>Optimize pricing strategy</td></tr>
+</table>
+
+<!-- 4 -->
+<h2>4. Python for Data Science (Coursera Perspective)</h2>
+<h3>Why Python?</h3>
+<ul>
+  <li>Simple syntax, easy to learn</li>
+  <li>Rich ecosystem of libraries (NumPy, Pandas, Scikit-learn, TensorFlow)</li>
+  <li>Large community and support</li>
+  <li>Versatile — web, automation, ML, data analysis</li>
+</ul>
+
+<h3>Jupyter Notebooks</h3>
+<ul>
+  <li>Interactive computing environment</li>
+  <li>Mix code, text (Markdown), and visualizations in one document</li>
+  <li>Great for EDA, prototyping, and sharing results</li>
+  <li><strong>Google Colab</strong> = free cloud-based Jupyter with GPU access</li>
+</ul>
+
+<!-- 5 -->
+<h2>5. Data Wrangling &amp; Preparation</h2>
+<p>Coursera emphasizes that <strong>data preparation takes 60–80% of a data scientist's time</strong>.</p>
+
+<h3>Key Steps</h3>
+<ul>
+  <li><strong>Handling missing values</strong> — Drop, fill with mean/median/mode, or interpolate</li>
+  <li><strong>Data formatting</strong> — Consistent types (dates, numbers, strings)</li>
+  <li><strong>Data normalization</strong> — Scale features to same range (Min-Max or Z-score)</li>
+  <li><strong>Binning</strong> — Convert continuous to categorical (e.g., age → age groups)</li>
+  <li><strong>One-hot encoding</strong> — Convert categorical to numerical (dummy variables)</li>
+</ul>
+
+<h3>Data Normalization Methods</h3>
+<table>
+  <tr><th>Method</th><th>Formula</th><th>Result</th></tr>
+  <tr><td>Min-Max</td><td>(x − min) / (max − min)</td><td>Values between 0 and 1</td></tr>
+  <tr><td>Z-score (Standard)</td><td>(x − μ) / σ</td><td>Mean=0, Std=1</td></tr>
+</table>
+
+<!-- 6 -->
+<h2>6. Exploratory Data Analysis (EDA)</h2>
+<p>EDA is about <strong>summarizing and visualizing data to find patterns, anomalies, and relationships</strong> before building models.</p>
+
+<h3>Coursera EDA Checklist</h3>
+<ol>
+  <li>Check shape, types, missing values</li>
+  <li>Summary statistics (describe)</li>
+  <li>Distribution of target variable</li>
+  <li>Correlation analysis (heatmap)</li>
+  <li>Categorical vs target (groupby, countplot)</li>
+  <li>Outlier detection (boxplot, IQR)</li>
+</ol>
+
+<h3>ANOVA &amp; Correlation</h3>
+<ul>
+  <li><strong>Pearson Correlation</strong> — Measures linear relationship between two continuous variables (−1 to +1)</li>
+  <li><strong>ANOVA</strong> — Tests if the means of groups are significantly different (categorical vs continuous)</li>
+  <li><strong>Chi-Square</strong> — Tests association between two categorical variables</li>
+</ul>
+
+<!-- 7 -->
+<h2>7. Model Development (Coursera)</h2>
+
+<h3>Simple Linear Regression</h3>
+<p>One predictor → one target. y = b₀ + b₁x</p>
+
+<h3>Multiple Linear Regression</h3>
+<p>Multiple predictors. y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ</p>
+
+<h3>Polynomial Regression</h3>
+<p>Captures non-linear relationships by adding polynomial terms: y = b₀ + b₁x + b₂x² + b₃x³</p>
+<pre><code>from sklearn.preprocessing import PolynomialFeatures
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+</code></pre>
+
+<h3>Pipelines</h3>
+<p>Scikit-learn pipelines chain preprocessing and modeling steps:</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+
+pipe = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LinearRegression())
+])
+pipe.fit(X_train, y_train)
+y_pred = pipe.predict(X_test)
+</code></pre>
+
+<!-- 8 -->
+<h2>8. Model Evaluation &amp; Refinement</h2>
+
+<h3>In-Sample vs Out-of-Sample Evaluation</h3>
+<ul>
+  <li><strong>In-sample</strong> — Evaluate on training data (biased, overly optimistic)</li>
+  <li><strong>Out-of-sample</strong> — Evaluate on test data (realistic estimate)</li>
+</ul>
+
+<h3>Cross-Validation</h3>
+<p>K-Fold CV divides data into k parts. Each part serves as test set once. Averages the scores for a robust estimate.</p>
+
+<h3>Ridge Regression (L2 Regularization)</h3>
+<p>Adds a penalty proportional to the <strong>square of coefficients</strong>. Prevents overfitting by shrinking coefficients.</p>
+<pre><code>from sklearn.linear_model import Ridge
+model = Ridge(alpha=1.0)
+model.fit(X_train, y_train)
+</code></pre>
+
+<h3>Lasso Regression (L1 Regularization)</h3>
+<p>Adds a penalty proportional to the <strong>absolute value of coefficients</strong>. Can shrink some coefficients to zero → feature selection.</p>
+<pre><code>from sklearn.linear_model import Lasso
+model = Lasso(alpha=0.1)
+model.fit(X_train, y_train)
+</code></pre>
+
+<div class="callout">🎯 <strong>Viva Tip:</strong> "What's the difference between Ridge and Lasso?" — Ridge shrinks coefficients but keeps all features. Lasso can eliminate features entirely (coefficients become 0).</div>
+
+<!-- 9 -->
+<h2>9. Data Visualization (Coursera)</h2>
+<h3>Principles of Good Visualization</h3>
+<ul>
+  <li>Choose the right chart for the data type</li>
+  <li>Label axes and add titles</li>
+  <li>Don't use misleading scales</li>
+  <li>Use color purposefully</li>
+  <li>Keep it simple — less is more</li>
+</ul>
+
+<h3>Tools Mentioned in Coursera</h3>
+<ul>
+  <li><strong>Matplotlib</strong> — Low-level, highly customizable</li>
+  <li><strong>Seaborn</strong> — Statistical visualization, built on matplotlib</li>
+  <li><strong>Folium</strong> — Interactive maps</li>
+  <li><strong>Plotly</strong> — Interactive, web-based charts</li>
+</ul>
+
+<!-- 10 -->
+<h2>10. SQL Basics (Coursera Mention)</h2>
+<p>Many Coursera data science courses include basic SQL. Key commands:</p>
+<pre><code>-- Select
+SELECT col1, col2 FROM table WHERE condition;
+
+-- Aggregate
+SELECT dept, AVG(salary) FROM employees GROUP BY dept;
+
+-- Join
+SELECT a.name, b.order_total
+FROM customers a
+INNER JOIN orders b ON a.id = b.customer_id;
+
+-- Count, distinct
+SELECT COUNT(DISTINCT city) FROM customers;
+</code></pre>
+
+<!-- 11 -->
+<h2>11. Key Coursera Concepts — Quick Recall</h2>
+<ul>
+  <li><strong>Overfitting</strong> — Model memorizes training data, performs poorly on new data</li>
+  <li><strong>Underfitting</strong> — Model is too simple, misses patterns</li>
+  <li><strong>Regularization</strong> — Adds penalty to prevent overfitting (Ridge, Lasso)</li>
+  <li><strong>Feature scaling</strong> — Ensures all features contribute equally</li>
+  <li><strong>Train-test split</strong> — Separate data for training and evaluation</li>
+  <li><strong>Cross-validation</strong> — More robust evaluation using multiple splits</li>
+  <li><strong>Grid Search</strong> — Systematically tries hyperparameter combinations</li>
+  <li><strong>Bias-Variance Tradeoff</strong> — Balance between too simple and too complex</li>
+  <li><strong>Ensemble methods</strong> — Combine multiple models (Random Forest, Boosting)</li>
+  <li><strong>Data leakage</strong> — Using test data information during training (must avoid!)</li>
+</ul>
+
+<p style="text-align:center;color:var(--muted);margin:3rem 0 1rem;font-size:.9rem;">📚 Done with Coursera concepts? Head to the <a href="project-guide.html" style="color:var(--accent);">Project Defence Guide</a> next!</p>
+</div>
+</body>
+</html>

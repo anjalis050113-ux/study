@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Viva Question Bank — Data Science using Python</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--accent:#38bdf8;--accent2:#a78bfa;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--green:#4ade80;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  .container{max-width:900px;margin:0 auto;padding:1rem 1.5rem 3rem;}
+  a.back{display:inline-block;margin:1rem 0;color:var(--accent);text-decoration:none;font-size:.9rem;}
+  h1{font-size:2rem;text-align:center;margin:1rem 0 .5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{text-align:center;color:var(--muted);margin-bottom:1rem;}
+  .filter-bar{text-align:center;margin-bottom:2rem;}
+  .filter-bar button{padding:.4rem 1rem;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;margin:.2rem;font-size:.85rem;transition:all .2s;}
+  .filter-bar button:hover,.filter-bar button.active{background:var(--accent);color:#0f172a;border-color:var(--accent);}
+  .section-title{font-size:1.2rem;color:var(--accent);margin:2rem 0 1rem;padding-top:.5rem;border-top:1px solid var(--border);}
+  .qa{background:var(--card);border-radius:12px;margin:.8rem 0;border:1px solid var(--border);overflow:hidden;}
+  .qa .question{padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.95rem;}
+  .qa .question:hover{background:#ffffff08;}
+  .qa .question .num{color:var(--accent);margin-right:.8rem;min-width:28px;}
+  .qa .question .arrow{color:var(--muted);transition:transform .2s;font-size:1.2rem;}
+  .qa.open .question .arrow{transform:rotate(180deg);}
+  .qa .answer{display:none;padding:0 1.2rem 1rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);}
+  .qa.open .answer{display:block;padding-top:1rem;}
+  .qa .answer strong{color:var(--text);}
+  .qa .answer code{background:var(--bg);padding:1px 6px;border-radius:4px;font-size:.85rem;}
+  .counter{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>❓ Viva Question Bank</h1>
+<p class="subtitle">60+ likely questions with concise answers — click to reveal</p>
+<p class="counter" id="counter"></p>
+
+<div class="filter-bar">
+  <button class="active" onclick="filterQA('all')">All</button>
+  <button onclick="filterQA('python')">Python</button>
+  <button onclick="filterQA('numpy')">NumPy</button>
+  <button onclick="filterQA('pandas')">Pandas</button>
+  <button onclick="filterQA('viz')">Visualization</button>
+  <button onclick="filterQA('stats')">Statistics</button>
+  <button onclick="filterQA('ml')">Machine Learning</button>
+  <button onclick="filterQA('project')">Project</button>
+</div>
+
+<div id="qa-container">
+
+<!-- PYTHON BASICS -->
+<h3 class="section-title" data-cat="python">🐍 Python Basics</h3>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">1.</span> What is the difference between a list and a tuple?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>List</strong> is mutable (can be changed after creation), uses <code>[]</code>. <strong>Tuple</strong> is immutable (cannot be changed), uses <code>()</code>. Tuples are faster and can be used as dictionary keys.</div>
+</div>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">2.</span> What is a dictionary in Python?</span><span class="arrow">▼</span></div>
+<div class="answer">A dictionary is an <strong>unordered collection of key-value pairs</strong>. Keys must be unique and immutable. Access values using keys: <code>d["name"]</code>. Created with <code>{}</code> or <code>dict()</code>.</div>
+</div>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">3.</span> What is a lambda function?</span><span class="arrow">▼</span></div>
+<div class="answer">A <strong>small anonymous function</strong> defined with the <code>lambda</code> keyword. Syntax: <code>lambda arguments: expression</code>. Example: <code>square = lambda x: x**2</code>. Used with <code>map()</code>, <code>filter()</code>, <code>apply()</code>.</div>
+</div>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">4.</span> What is a list comprehension?</span><span class="arrow">▼</span></div>
+<div class="answer">A concise way to create lists. Syntax: <code>[expression for item in iterable if condition]</code>. Example: <code>[x**2 for x in range(10) if x % 2 == 0]</code> gives squares of even numbers.</div>
+</div>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">5.</span> What is the difference between <code>==</code> and <code>is</code>?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>==</code> checks <strong>value equality</strong> (do they have the same content?). <code>is</code> checks <strong>identity</strong> (are they the same object in memory?).</div>
+</div>
+
+<div class="qa" data-cat="python">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">6.</span> What are *args and **kwargs?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>*args</code> allows a function to accept any number of <strong>positional arguments</strong> (as a tuple). <code>**kwargs</code> allows any number of <strong>keyword arguments</strong> (as a dictionary).</div>
+</div>
+
+<!-- NUMPY -->
+<h3 class="section-title" data-cat="numpy">🔢 NumPy</h3>
+
+<div class="qa" data-cat="numpy">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">7.</span> Why is NumPy faster than Python lists?</span><span class="arrow">▼</span></div>
+<div class="answer">NumPy arrays use <strong>contiguous memory</strong>, are implemented in C, and support <strong>vectorized operations</strong> (operations on entire arrays without loops). Python lists store pointers to objects scattered in memory.</div>
+</div>
+
+<div class="qa" data-cat="numpy">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">8.</span> What is broadcasting in NumPy?</span><span class="arrow">▼</span></div>
+<div class="answer">Broadcasting allows NumPy to perform operations on arrays of <strong>different shapes</strong>. For example, adding a scalar to a matrix: <code>array + 5</code> adds 5 to every element. The smaller array is "broadcast" to match the larger one.</div>
+</div>
+
+<div class="qa" data-cat="numpy">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">9.</span> What is the difference between <code>np.array</code> and a Python list?</span><span class="arrow">▼</span></div>
+<div class="answer">NumPy arrays are <strong>homogeneous</strong> (all elements same type), support vectorized math, and are much faster. Python lists can hold mixed types but don't support element-wise operations directly.</div>
+</div>
+
+<div class="qa" data-cat="numpy">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">10.</span> How do you reshape an array?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>arr.reshape(rows, cols)</code> — the total number of elements must remain the same. Example: <code>np.arange(6).reshape(2, 3)</code> gives a 2×3 matrix. Use <code>-1</code> to auto-calculate: <code>arr.reshape(-1, 3)</code>.</div>
+</div>
+
+<!-- PANDAS -->
+<h3 class="section-title" data-cat="pandas">🐼 Pandas</h3>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">11.</span> What is the difference between a Series and a DataFrame?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Series</strong> is a 1D labeled array (like a single column). <strong>DataFrame</strong> is a 2D labeled table (like a spreadsheet with rows and columns). A DataFrame is a collection of Series.</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">12.</span> What is the difference between <code>loc</code> and <code>iloc</code>?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>loc</code> is <strong>label-based</strong> — uses row/column names, and the end index is <strong>inclusive</strong>. <code>iloc</code> is <strong>position-based</strong> — uses integer indices, and the end index is <strong>exclusive</strong> (like Python slicing).</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">13.</span> How do you handle missing values in Pandas?</span><span class="arrow">▼</span></div>
+<div class="answer">Detect: <code>df.isnull().sum()</code>. Drop: <code>df.dropna()</code>. Fill: <code>df.fillna(value)</code> — common fills are mean (numerical), mode (categorical), or forward/backward fill for time series.</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">14.</span> What does <code>groupby()</code> do?</span><span class="arrow">▼</span></div>
+<div class="answer">It implements the <strong>Split-Apply-Combine</strong> pattern: splits data into groups based on a column, applies an aggregation function (mean, sum, count, etc.), and combines results. Example: <code>df.groupby("city")["salary"].mean()</code>.</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">15.</span> What is the difference between <code>apply()</code> and <code>map()</code>?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>map()</code> works on a <strong>Series</strong> only, element-wise. <code>apply()</code> works on both Series and DataFrame — on a DataFrame, it applies a function along an axis (rows or columns).</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">16.</span> How do you merge/join DataFrames?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>pd.merge(df1, df2, on="key")</code> for SQL-like joins. <code>pd.concat([df1, df2])</code> for stacking rows (axis=0) or columns (axis=1). Types: inner, outer, left, right join.</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">17.</span> What is <code>value_counts()</code>?</span><span class="arrow">▼</span></div>
+<div class="answer">Returns the frequency of each unique value in a Series, sorted in descending order. Example: <code>df["city"].value_counts()</code> shows how many times each city appears.</div>
+</div>
+
+<div class="qa" data-cat="pandas">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">18.</span> What does <code>describe()</code> return?</span><span class="arrow">▼</span></div>
+<div class="answer">Returns summary statistics for numerical columns: <strong>count, mean, std, min, 25%, 50% (median), 75%, max</strong>. Use <code>include='all'</code> to include categorical columns too.</div>
+</div>
+
+<!-- VISUALIZATION -->
+<h3 class="section-title" data-cat="viz">📊 Visualization</h3>
+
+<div class="qa" data-cat="viz">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">19.</span> When would you use a histogram vs a bar chart?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Histogram</strong> shows the distribution of a <strong>continuous</strong> variable (bins). <strong>Bar chart</strong> compares <strong>categorical</strong> variables. Histogram bars touch; bar chart bars have gaps.</div>
+</div>
+
+<div class="qa" data-cat="viz">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">20.</span> What is a heatmap used for?</span><span class="arrow">▼</span></div>
+<div class="answer">A heatmap visualizes a <strong>correlation matrix</strong> using colors. Darker/brighter colors indicate stronger correlations. Created with <code>sns.heatmap(df.corr(), annot=True)</code>. Helps identify feature relationships.</div>
+</div>
+
+<div class="qa" data-cat="viz">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">21.</span> What does a boxplot show?</span><span class="arrow">▼</span></div>
+<div class="answer">A boxplot shows: <strong>median</strong> (middle line), <strong>Q1 and Q3</strong> (box edges), <strong>whiskers</strong> (1.5×IQR), and <strong>outliers</strong> (points beyond whiskers). Great for detecting outliers and comparing distributions.</div>
+</div>
+
+<div class="qa" data-cat="viz">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">22.</span> What is a pairplot?</span><span class="arrow">▼</span></div>
+<div class="answer"><code>sns.pairplot(df)</code> creates a grid of scatter plots for every pair of numerical columns, with histograms on the diagonal. Useful for spotting relationships and clusters at a glance.</div>
+</div>
+
+<div class="qa" data-cat="viz">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">23.</span> What is the difference between Matplotlib and Seaborn?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Matplotlib</strong> is the low-level foundation — highly customizable but verbose. <strong>Seaborn</strong> is built on top of Matplotlib — provides high-level, prettier statistical plots with less code.</div>
+</div>
+
+<!-- STATISTICS -->
+<h3 class="section-title" data-cat="stats">📐 Statistics</h3>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">24.</span> What is the difference between mean, median, and mode?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Mean</strong> = average of all values. <strong>Median</strong> = middle value when sorted (robust to outliers). <strong>Mode</strong> = most frequent value. For skewed data, median is preferred over mean.</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">25.</span> What is standard deviation?</span><span class="arrow">▼</span></div>
+<div class="answer">Standard deviation measures the <strong>spread of data around the mean</strong>. A low std means data points are close to the mean; a high std means they're spread out. Formula: σ = √(Σ(x−μ)²/n).</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">26.</span> What is correlation? What's its range?</span><span class="arrow">▼</span></div>
+<div class="answer">Correlation measures the <strong>linear relationship</strong> between two variables. Range: <strong>−1 to +1</strong>. +1 = perfect positive, −1 = perfect negative, 0 = no linear relationship. Does NOT imply causation.</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">27.</span> What is a normal distribution?</span><span class="arrow">▼</span></div>
+<div class="answer">A bell-shaped, symmetric distribution where data clusters around the mean. ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ. Many statistical methods assume normality.</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">28.</span> What is the difference between correlation and causation?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Correlation</strong> = two variables move together. <strong>Causation</strong> = one variable directly causes the other to change. Ice cream sales and drowning are correlated (both increase in summer) but neither causes the other.</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">29.</span> What is a p-value?</span><span class="arrow">▼</span></div>
+<div class="answer">The probability of observing the data (or more extreme) <strong>assuming the null hypothesis is true</strong>. If p &lt; 0.05, we reject the null hypothesis and say the result is statistically significant.</div>
+</div>
+
+<div class="qa" data-cat="stats">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">30.</span> What is skewness?</span><span class="arrow">▼</span></div>
+<div class="answer">Skewness measures the <strong>asymmetry</strong> of a distribution. <strong>Positive skew</strong> = tail on the right (mean > median). <strong>Negative skew</strong> = tail on the left (mean < median). 0 = symmetric.</div>
+</div>
+
+<!-- MACHINE LEARNING -->
+<h3 class="section-title" data-cat="ml">🤖 Machine Learning</h3>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">31.</span> What is the difference between supervised and unsupervised learning?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Supervised</strong> = learns from labeled data (input + correct output). Examples: regression, classification. <strong>Unsupervised</strong> = finds patterns in unlabeled data. Examples: clustering, dimensionality reduction.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">32.</span> What is the difference between regression and classification?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Regression</strong> predicts a <strong>continuous</strong> value (e.g., house price, temperature). <strong>Classification</strong> predicts a <strong>category/class</strong> (e.g., spam/not spam, cat/dog).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">33.</span> Why do we split data into train and test sets?</span><span class="arrow">▼</span></div>
+<div class="answer">To evaluate how well the model <strong>generalizes to unseen data</strong>. Training on the same data we evaluate on gives an overly optimistic estimate (the model has already memorized those examples).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">34.</span> What is overfitting? How do you prevent it?</span><span class="arrow">▼</span></div>
+<div class="answer">Overfitting = model performs great on training data but poorly on test data (memorized instead of learned). Prevention: more training data, simpler model, regularization (Ridge/Lasso), cross-validation, pruning (decision trees), dropout (neural networks).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">35.</span> What is underfitting?</span><span class="arrow">▼</span></div>
+<div class="answer">Underfitting = model is <strong>too simple</strong> to capture patterns in data. Both train and test accuracy are low. Fix: use a more complex model, add more features, reduce regularization.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">36.</span> Explain the bias-variance tradeoff.</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Bias</strong> = error from wrong assumptions (too simple). <strong>Variance</strong> = error from sensitivity to training data (too complex). High bias → underfitting. High variance → overfitting. Goal: minimize total error.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">37.</span> What is Linear Regression?</span><span class="arrow">▼</span></div>
+<div class="answer">Finds the best-fit straight line (y = mx + b) that minimizes the sum of squared residuals between actual and predicted values. Used for predicting continuous targets. Assumes a linear relationship.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">38.</span> What is Logistic Regression? Is it for regression or classification?</span><span class="arrow">▼</span></div>
+<div class="answer">Despite the name, Logistic Regression is a <strong>classification</strong> algorithm. It uses the <strong>sigmoid function</strong> to output probabilities (0 to 1). If probability > 0.5, predict class 1; else class 0.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">39.</span> What is a Decision Tree?</span><span class="arrow">▼</span></div>
+<div class="answer">A tree-like model that makes decisions by <strong>splitting data on feature values</strong>. Each internal node is a decision, each leaf is a prediction. Easy to interpret but prone to overfitting without pruning.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">40.</span> What is a Random Forest?</span><span class="arrow">▼</span></div>
+<div class="answer">An <strong>ensemble</strong> of many decision trees. Each tree is trained on a random subset of data (bagging) and features. Final prediction = majority vote (classification) or average (regression). Reduces overfitting vs single tree.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">41.</span> What is KNN (K-Nearest Neighbors)?</span><span class="arrow">▼</span></div>
+<div class="answer">Classifies a point based on the <strong>majority class of its k nearest neighbors</strong> (using distance like Euclidean). Lazy learner — no training phase, just stores data. Feature scaling is essential. Choosing k is important (too small = noisy, too large = biased).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">42.</span> What is SVM (Support Vector Machine)?</span><span class="arrow">▼</span></div>
+<div class="answer">Finds the <strong>hyperplane</strong> that best separates classes with <strong>maximum margin</strong>. Support vectors are the closest points to the boundary. Can use <strong>kernel trick</strong> (RBF, polynomial) for non-linear data.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">43.</span> What is K-Means Clustering?</span><span class="arrow">▼</span></div>
+<div class="answer">An unsupervised algorithm that partitions data into <strong>k clusters</strong>. Steps: (1) initialize k centroids, (2) assign each point to nearest centroid, (3) recalculate centroids, (4) repeat until convergence. Use <strong>Elbow Method</strong> to choose k.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">44.</span> What is the Elbow Method?</span><span class="arrow">▼</span></div>
+<div class="answer">A technique to choose the optimal number of clusters (k) in K-Means. Plot <strong>inertia</strong> (within-cluster sum of squares) vs k. The "elbow" point where inertia stops decreasing significantly is the optimal k.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">45.</span> What is R² (R-squared)?</span><span class="arrow">▼</span></div>
+<div class="answer">R² measures how much of the <strong>variance in the target variable</strong> is explained by the model. Range: 0 to 1 (can be negative for very bad models). R² = 0.85 means the model explains 85% of the variance.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">46.</span> What is a confusion matrix?</span><span class="arrow">▼</span></div>
+<div class="answer">A table showing: <strong>TP</strong> (correctly predicted positive), <strong>TN</strong> (correctly predicted negative), <strong>FP</strong> (predicted positive but actually negative — Type I error), <strong>FN</strong> (predicted negative but actually positive — Type II error).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">47.</span> What is the difference between precision and recall?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Precision</strong> = TP/(TP+FP) — of all positive predictions, how many were correct? Use when FP is costly (spam detection). <strong>Recall</strong> = TP/(TP+FN) — of all actual positives, how many did we catch? Use when FN is costly (disease detection).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">48.</span> What is F1 Score?</span><span class="arrow">▼</span></div>
+<div class="answer">The <strong>harmonic mean</strong> of precision and recall: F1 = 2·(P·R)/(P+R). Useful when you need a balance between precision and recall, especially with <strong>imbalanced classes</strong>.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">49.</span> What is cross-validation?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>K-Fold CV</strong>: Split data into k folds, train on k−1, test on 1, repeat k times. Average the scores. Gives a more <strong>reliable estimate</strong> of model performance than a single train-test split.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">50.</span> What is feature scaling? Why is it important?</span><span class="arrow">▼</span></div>
+<div class="answer">Scaling features to a similar range so no single feature <strong>dominates</strong> due to its magnitude. Critical for distance-based algorithms (KNN, SVM) and gradient-based (Linear/Logistic Regression). Methods: StandardScaler (Z-score), MinMaxScaler (0–1).</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">51.</span> What is one-hot encoding?</span><span class="arrow">▼</span></div>
+<div class="answer">Converting categorical variables into binary columns. Each category becomes a new column with 0/1 values. Example: "Color" with {Red, Blue, Green} → 3 columns. Use <code>pd.get_dummies()</code>. Use <code>drop_first=True</code> to avoid multicollinearity.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">52.</span> What is regularization?</span><span class="arrow">▼</span></div>
+<div class="answer">A technique to <strong>prevent overfitting</strong> by adding a penalty term to the loss function. <strong>L1 (Lasso)</strong> = adds |coefficients| → can make some zero (feature selection). <strong>L2 (Ridge)</strong> = adds coefficients² → shrinks but keeps all features.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">53.</span> What is the difference between bagging and boosting?</span><span class="arrow">▼</span></div>
+<div class="answer"><strong>Bagging</strong> (e.g., Random Forest) = trains multiple models on random subsets <strong>in parallel</strong>, averages predictions. Reduces variance. <strong>Boosting</strong> (e.g., XGBoost) = trains models <strong>sequentially</strong>, each correcting the previous one's errors. Reduces bias.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">54.</span> What is data leakage?</span><span class="arrow">▼</span></div>
+<div class="answer">When information from the <strong>test set leaks into the training process</strong>, giving unrealistically good results. Common mistake: fitting the scaler on all data before splitting. Always <code>fit_transform</code> on train, <code>transform</code> on test.</div>
+</div>
+
+<div class="qa" data-cat="ml">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">55.</span> What is GridSearchCV?</span><span class="arrow">▼</span></div>
+<div class="answer">An exhaustive search over a grid of <strong>hyperparameter combinations</strong> using cross-validation. Tries every combination and returns the best one. Example: testing max_depth=[3,5,10] and n_estimators=[50,100,200].</div>
+</div>
+
+<!-- PROJECT -->
+<h3 class="section-title" data-cat="project">🔬 Project-Specific</h3>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">56.</span> Tell me about your project.</span><span class="arrow">▼</span></div>
+<div class="answer">Use the 5-part structure: (1) Problem statement, (2) Dataset description, (3) Preprocessing steps, (4) Model &amp; results, (5) Conclusion &amp; insights. Keep it to 2–3 minutes, let the prof ask follow-ups.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">57.</span> What challenges did you face?</span><span class="arrow">▼</span></div>
+<div class="answer">Common honest answers: handling missing data, choosing the right model, low accuracy initially, understanding feature relationships, dealing with imbalanced classes, interpreting results correctly.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">58.</span> How could you improve your project?</span><span class="arrow">▼</span></div>
+<div class="answer">Try more algorithms (ensemble methods, neural networks), feature engineering, hyperparameter tuning, collect more data, address class imbalance (SMOTE), use cross-validation, try different preprocessing strategies.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">59.</span> What is the real-world application of your project?</span><span class="arrow">▼</span></div>
+<div class="answer">Connect your work to real impact. Examples: "Predicting house prices helps real estate agents and buyers make informed decisions." "Classifying diseases enables early diagnosis." Always have a real-world use case ready.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">60.</span> Walk me through this specific code block.</span><span class="arrow">▼</span></div>
+<div class="answer">Go line by line: what the input is, what the function does, what parameters mean, what the output/result is. Practice this with every code cell in your Colab notebook before the viva.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">61.</span> Why did you choose this particular algorithm?</span><span class="arrow">▼</span></div>
+<div class="answer">Tailor based on your algorithm. Linear Regression: "Linear relationship, interpretable." Random Forest: "Handles non-linearity, robust to overfitting." Logistic Regression: "Binary classification, probabilistic output." Always mention why it fits YOUR data.</div>
+</div>
+
+<div class="qa" data-cat="project">
+<div class="question" onclick="toggleQA(this)"><span><span class="num">62.</span> What do the coefficients/feature importances tell you?</span><span class="arrow">▼</span></div>
+<div class="answer">In Linear Regression, coefficients show how much the target changes per unit change in that feature. In tree-based models, feature importance shows which features the model relies on most for predictions.</div>
+</div>
+
+</div><!-- end qa-container -->
+
+</div><!-- end container -->
+
+<script>
+function toggleQA(el) {
+  el.closest('.qa').classList.toggle('open');
+}
+
+function filterQA(cat) {
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  document.querySelectorAll('.qa, .section-title').forEach(el => {
+    if (cat === 'all' || el.dataset.cat === cat) {
+      el.style.display = '';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+  updateCounter();
+}
+
+function updateCounter() {
+  const visible = document.querySelectorAll('.qa:not([style*="display: none"])').length;
+  document.getElementById('counter').textContent = `Showing ${visible} questions`;
+}
+
+updateCounter();
+</script>
+</body>
+</html>

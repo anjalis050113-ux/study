@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Defence Guide — Data Science Viva</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--accent:#4ade80;--accent2:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--code-bg:#0d1117;--border:#334155;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+  .container{max-width:900px;margin:0 auto;padding:1rem 1.5rem 3rem;}
+  a.back{display:inline-block;margin:1rem 0;color:var(--accent);text-decoration:none;font-size:.9rem;}
+  h1{font-size:2rem;text-align:center;margin:1rem 0 .5rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .subtitle{text-align:center;color:var(--muted);margin-bottom:2rem;}
+  h2{font-size:1.3rem;color:var(--accent);margin:2rem 0 .8rem;padding-top:.8rem;border-top:1px solid var(--border);}
+  h3{color:var(--accent2);margin:1rem 0 .4rem;font-size:1.05rem;}
+  p{margin-bottom:.7rem;}
+  ul,ol{padding-left:1.5rem;margin-bottom:.7rem;}
+  li{margin:.3rem 0;color:var(--muted);}
+  li strong{color:var(--text);}
+  pre{background:var(--code-bg);padding:.7rem 1rem;border-radius:8px;overflow-x:auto;font-size:.85rem;margin-bottom:1rem;color:#c9d1d9;}
+  code{font-family:'Fira Code','Consolas',monospace;}
+  .callout{background:#4ade8010;border-left:4px solid var(--accent);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.92rem;}
+  .callout.warn{background:#fb923c10;border-left-color:#fb923c;}
+  .qa{background:var(--card);border-radius:12px;padding:1.2rem;margin:1rem 0;border:1px solid var(--border);}
+  .qa .q{color:var(--accent);font-weight:700;margin-bottom:.4rem;}
+  .qa .a{color:var(--muted);font-size:.93rem;}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>🔬 Project Defence Guide</h1>
+<p class="subtitle">How to explain your data science project in a viva — with common questions</p>
+
+<!-- SECTION 1 -->
+<h2>1. How to Present Your Project (Structure)</h2>
+<p>When the professor asks "Tell me about your project," follow this <strong>5-part structure</strong>:</p>
+<ol>
+  <li><strong>Problem Statement</strong> — "Our project aims to predict/classify/analyze [X] using [dataset]."</li>
+  <li><strong>Dataset Description</strong> — Source, number of rows/columns, key features, target variable.</li>
+  <li><strong>Data Preprocessing</strong> — What cleaning steps you did (missing values, encoding, scaling).</li>
+  <li><strong>Modeling &amp; Results</strong> — Which algorithm(s), why, and what accuracy/metrics you got.</li>
+  <li><strong>Conclusion &amp; Insights</strong> — Key findings, limitations, future scope.</li>
+</ol>
+
+<div class="callout">💡 <strong>Pro Tip:</strong> Keep your initial explanation to 2–3 minutes. The professor will ask follow-up questions — that's where you show depth.</div>
+
+<!-- SECTION 2 -->
+<h2>2. Know Your Dataset Inside Out</h2>
+<p>Be ready to answer these about YOUR specific dataset:</p>
+<ul>
+  <li>How many rows and columns does your dataset have?</li>
+  <li>What is the target variable? Is it continuous or categorical?</li>
+  <li>Which features are numerical? Which are categorical?</li>
+  <li>Were there missing values? How did you handle them and why?</li>
+  <li>Were there outliers? How did you detect and handle them?</li>
+  <li>Where did you get the dataset from? (Kaggle, UCI, custom, etc.)</li>
+</ul>
+
+<h3>Template Answer</h3>
+<p><em>"Our dataset has [N] rows and [M] columns. The target variable is [name], which is [continuous/categorical]. Key features include [list 3–4]. We had [X]% missing data in [columns], which we handled using [method] because [reason]."</em></p>
+
+<!-- SECTION 3 -->
+<h2>3. Common Project Viva Questions</h2>
+
+<div class="qa">
+  <div class="q">Q: Why did you choose this dataset/problem?</div>
+  <div class="a"><strong>A:</strong> "We chose this problem because [relevance to real world]. The dataset was suitable because it had sufficient data points and relevant features to explore the relationship between [X] and [Y]."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What preprocessing steps did you perform?</div>
+  <div class="a"><strong>A:</strong> "We handled missing values using [mean/median/mode imputation or dropping], removed duplicates, encoded categorical variables using [one-hot/label encoding], and scaled features using [StandardScaler/MinMaxScaler]."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: Why did you choose [algorithm]?</div>
+  <div class="a"><strong>A:</strong> For regression: "We used Linear Regression because the relationship between features and target appeared linear, and it provides interpretable coefficients." For classification: "We used Random Forest because it handles non-linear relationships well and is robust to overfitting."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What is your accuracy / R² score? Is it good?</div>
+  <div class="a"><strong>A:</strong> "Our model achieved [X]% accuracy / R² of [Y]. This means [explain what it means]. For this problem, this is [acceptable/good] because [context — e.g., medical data is harder, simple demo datasets give higher accuracy]."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What is the confusion matrix showing?</div>
+  <div class="a"><strong>A:</strong> "The confusion matrix shows True Positives, True Negatives, False Positives, and False Negatives. In our case, we had [X] FP and [Y] FN, which means [interpret — e.g., the model sometimes misclassifies class A as class B]."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What would you improve if you had more time?</div>
+  <div class="a"><strong>A:</strong> "We could try more advanced models (e.g., XGBoost, neural networks), do more feature engineering, collect more data, or use cross-validation for more robust evaluation."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: Why did you split data into train and test?</div>
+  <div class="a"><strong>A:</strong> "To evaluate how well our model generalizes to unseen data. If we evaluate on training data, the results would be overly optimistic because the model has already seen those examples."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: How did you handle categorical variables?</div>
+  <div class="a"><strong>A:</strong> "We used one-hot encoding (pd.get_dummies) for nominal variables (no order, like city names) and label encoding for ordinal variables (with natural order, like education level)."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What libraries did you use and why?</div>
+  <div class="a"><strong>A:</strong> "Pandas for data manipulation, NumPy for numerical operations, Matplotlib and Seaborn for visualization, and Scikit-learn for machine learning — these are the standard Python data science libraries."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: Explain a specific code block from your notebook</div>
+  <div class="a"><strong>A:</strong> Be ready to explain ANY code in your Colab. Practice walking through: what the inputs are, what the function does, what the output means.</div>
+</div>
+
+<!-- SECTION 4 -->
+<h2>4. Code Blocks You Must Be Able to Explain</h2>
+<p>For each of these, know what every line does:</p>
+
+<h3>Loading &amp; Exploring</h3>
+<pre><code>df = pd.read_csv("dataset.csv")
+df.head()
+df.shape
+df.info()
+df.describe()
+df.isnull().sum()
+</code></pre>
+
+<h3>Preprocessing</h3>
+<pre><code>df.dropna(inplace=True)                         # or fillna
+df = pd.get_dummies(df, columns=["cat_col"])     # encoding
+X = df.drop("target", axis=1)
+y = df["target"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+</code></pre>
+
+<h3>Modeling</h3>
+<pre><code>model = SomeAlgorithm()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+</code></pre>
+
+<h3>Evaluation</h3>
+<pre><code># Regression
+print("R²:", r2_score(y_test, y_pred))
+print("MSE:", mean_squared_error(y_test, y_pred))
+
+# Classification
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+</code></pre>
+
+<!-- SECTION 5 -->
+<h2>5. Visualization Questions</h2>
+
+<div class="qa">
+  <div class="q">Q: Why did you plot a heatmap?</div>
+  <div class="a"><strong>A:</strong> "To visualize the correlation between all numerical features. It helps identify which features are strongly related to the target variable and detect multicollinearity between features."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: What does the boxplot show?</div>
+  <div class="a"><strong>A:</strong> "The boxplot shows the median, quartiles (Q1, Q3), and outliers. The box represents the interquartile range (IQR = Q3−Q1), and points beyond 1.5×IQR are shown as individual dots (outliers)."</div>
+</div>
+
+<div class="qa">
+  <div class="q">Q: Why did you use a scatter plot?</div>
+  <div class="a"><strong>A:</strong> "To visualize the relationship between two continuous variables and check if there's a linear or non-linear pattern."</div>
+</div>
+
+<!-- SECTION 6 -->
+<h2>6. If the Professor Asks Something You Don't Know</h2>
+<p>Don't panic. Here are graceful ways to handle it:</p>
+<ul>
+  <li><strong>"I haven't explored that in depth, but based on what I know..."</strong> — then give your best understanding</li>
+  <li><strong>"In our project, we focused on [X], but I understand that [related concept]..."</strong></li>
+  <li><strong>"That's a great question. I know that [partial answer], and I'd like to explore it further."</strong></li>
+</ul>
+
+<div class="callout warn">⚠️ <strong>Never say "I don't know" blankly.</strong> Always try to connect it to something you DO know. Professors appreciate the thought process more than the exact answer.</div>
+
+<p style="text-align:center;color:var(--muted);margin:3rem 0 1rem;font-size:.9rem;">🔬 Project guide done! Now practice with the <a href="../viva-qa/question-bank.html" style="color:var(--accent);">Viva Q&amp;A Bank</a>.</p>
+</div>
+</body>
+</html>

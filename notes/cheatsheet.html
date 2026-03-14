@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Science Python — Cheat Sheet</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --text:#e2e8f0; --muted:#94a3b8; --code-bg:#0d1117; --border:#334155; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);padding:1rem;}
+  h1{text-align:center;font-size:2rem;background:linear-gradient(90deg,var(--accent),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:1rem 0;}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem;max-width:1200px;margin:0 auto;}
+  .sec{background:var(--card);border-radius:12px;padding:1.2rem;border:1px solid var(--border);}
+  .sec h2{font-size:1rem;color:var(--accent);margin-bottom:.6rem;border-bottom:1px solid var(--border);padding-bottom:.4rem;}
+  pre{background:var(--code-bg);padding:.7rem;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin-bottom:.5rem;color:#c9d1d9;}
+  code{font-family:'Fira Code','Consolas',monospace;}
+  .sec p,.sec ul{font-size:.88rem;color:var(--muted);line-height:1.55;margin-bottom:.4rem;}
+  ul{padding-left:1.2rem;}
+  li{margin-bottom:.25rem;}
+  a.back{display:inline-block;margin:1rem 0;color:var(--accent);text-decoration:none;font-size:.9rem;}
+  @media print{body{background:#fff;color:#000;} .sec{border:1px solid #ccc;} pre{background:#f5f5f5;color:#000;} h1{color:#1e40af;-webkit-text-fill-color:#1e40af;}}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Back to Hub</a>
+<h1>📋 Quick-Reference Cheat Sheet</h1>
+
+<div class="cols">
+
+<!-- Python Basics -->
+<div class="sec">
+<h2>🐍 Python Basics</h2>
+<pre><code># Data types
+x = 10          # int
+y = 3.14        # float
+s = "hello"     # str
+lst = [1,2,3]   # list
+d = {"a":1}     # dict
+t = (1,2)       # tuple
+st = {1,2,3}    # set
+
+# List comprehension
+squares = [x**2 for x in range(10)]
+
+# Lambda
+add = lambda a,b: a+b
+
+# String methods
+s.lower()  s.upper()  s.strip()
+s.split(",")  ",".join(lst)
+
+# File I/O
+with open("file.csv") as f:
+    data = f.read()
+</code></pre>
+</div>
+
+<!-- NumPy -->
+<div class="sec">
+<h2>🔢 NumPy</h2>
+<pre><code>import numpy as np
+
+a = np.array([1,2,3])
+b = np.zeros((3,3))
+c = np.ones((2,4))
+d = np.arange(0,10,2)    # [0,2,4,6,8]
+e = np.linspace(0,1,5)   # 5 evenly spaced
+
+# Shape & Reshape
+a.shape          # (3,)
+a.reshape(1,3)   # 2D
+
+# Operations
+np.mean(a)   np.std(a)   np.median(a)
+np.dot(a,a)  np.sum(a)   np.max(a)
+
+# Indexing
+arr[0:3]     arr[arr > 5]   # boolean
+arr[:,1]     # all rows, col 1
+</code></pre>
+</div>
+
+<!-- Pandas -->
+<div class="sec">
+<h2>🐼 Pandas — Loading & Exploring</h2>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data.csv")
+df = pd.read_excel("data.xlsx")
+
+df.head()       # first 5 rows
+df.tail()       # last 5 rows
+df.shape        # (rows, cols)
+df.info()       # dtypes, non-null
+df.describe()   # statistics
+df.columns      # column names
+df.dtypes       # data types
+df.isnull().sum()  # missing per col
+df.nunique()    # unique per col
+</code></pre>
+</div>
+
+<div class="sec">
+<h2>🐼 Pandas — Manipulation</h2>
+<pre><code># Selection
+df["col"]            # Series
+df[["col1","col2"]]  # DataFrame
+df.loc[0:5, "col"]   # label-based
+df.iloc[0:5, 0]      # position-based
+
+# Filtering
+df[df["age"] > 25]
+df.query("age > 25 and city == 'NYC'")
+
+# Missing data
+df.dropna()          # drop rows
+df.fillna(0)         # fill with 0
+df.fillna(df.mean()) # fill with mean
+
+# New columns
+df["bmi"] = df["wt"] / (df["ht"]**2)
+
+# Group By
+df.groupby("city")["salary"].mean()
+
+# Sorting
+df.sort_values("age", ascending=False)
+
+# Apply
+df["col"].apply(lambda x: x*2)
+</code></pre>
+</div>
+
+<!-- Matplotlib -->
+<div class="sec">
+<h2>📊 Matplotlib</h2>
+<pre><code>import matplotlib.pyplot as plt
+
+# Line plot
+plt.plot(x, y, color='blue', label='trend')
+plt.xlabel("X"); plt.ylabel("Y")
+plt.title("Title"); plt.legend()
+plt.show()
+
+# Bar chart
+plt.bar(categories, values)
+
+# Histogram
+plt.hist(df["age"], bins=20, edgecolor='k')
+
+# Scatter
+plt.scatter(df["x"], df["y"], c='red')
+
+# Subplots
+fig, axes = plt.subplots(1, 2, figsize=(12,5))
+axes[0].plot(x, y)
+axes[1].bar(cats, vals)
+plt.tight_layout()
+
+# Save
+plt.savefig("plot.png", dpi=150)
+</code></pre>
+</div>
+
+<!-- Seaborn -->
+<div class="sec">
+<h2>🎨 Seaborn</h2>
+<pre><code>import seaborn as sns
+
+# Distribution
+sns.histplot(df["age"], kde=True)
+sns.boxplot(x="city", y="salary", data=df)
+
+# Relationships
+sns.scatterplot(x="x", y="y", hue="cat", data=df)
+sns.pairplot(df)
+
+# Correlation heatmap
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm")
+
+# Count plot (categorical)
+sns.countplot(x="gender", data=df)
+
+# Regression line
+sns.regplot(x="x", y="y", data=df)
+</code></pre>
+</div>
+
+<!-- Scikit-learn -->
+<div class="sec">
+<h2>🤖 Scikit-learn — Workflow</h2>
+<pre><code>from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+# Scale
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test  = scaler.transform(X_test)
+
+# Train
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict & Evaluate
+y_pred = model.predict(X_test)
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("R²:", r2_score(y_test, y_pred))
+</code></pre>
+</div>
+
+<div class="sec">
+<h2>🤖 Common Models</h2>
+<pre><code># Classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+
+# Regression
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+
+# Metrics — Classification
+from sklearn.metrics import (accuracy_score,
+    precision_score, recall_score, f1_score,
+    confusion_matrix, classification_report)
+
+# Metrics — Regression
+from sklearn.metrics import (mean_squared_error,
+    mean_absolute_error, r2_score)
+</code></pre>
+</div>
+
+<!-- Stats -->
+<div class="sec">
+<h2>📐 Key Statistics Formulas</h2>
+<ul>
+  <li><strong>Mean</strong> = Σx / n</li>
+  <li><strong>Median</strong> = middle value (sorted)</li>
+  <li><strong>Mode</strong> = most frequent value</li>
+  <li><strong>Variance</strong> σ² = Σ(x−μ)² / n</li>
+  <li><strong>Std Dev</strong> σ = √(Variance)</li>
+  <li><strong>Correlation (r)</strong> = cov(X,Y) / (σ_X · σ_Y), range −1 to +1</li>
+  <li><strong>R² Score</strong> = 1 − (SS_res / SS_tot), higher is better</li>
+  <li><strong>MSE</strong> = Σ(y − ŷ)² / n</li>
+  <li><strong>MAE</strong> = Σ|y − ŷ| / n</li>
+  <li><strong>RMSE</strong> = √MSE</li>
+  <li><strong>Accuracy</strong> = (TP+TN) / (TP+TN+FP+FN)</li>
+  <li><strong>Precision</strong> = TP / (TP+FP)</li>
+  <li><strong>Recall</strong> = TP / (TP+FN)</li>
+  <li><strong>F1 Score</strong> = 2 · (P·R) / (P+R)</li>
+</ul>
+</div>
+
+<div class="sec">
+<h2>⚡ One-Liners to Remember</h2>
+<pre><code># Correlation matrix
+df.corr()
+
+# Value counts
+df["col"].value_counts()
+
+# Cross tabulation
+pd.crosstab(df["a"], df["b"])
+
+# Pivot table
+df.pivot_table(values="sal", index="dept",
+               aggfunc="mean")
+
+# Encoding categories
+pd.get_dummies(df, columns=["city"])
+
+# Label Encoding
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df["city"] = le.fit_transform(df["city"])
+
+# Check for duplicates
+df.duplicated().sum()
+df.drop_duplicates(inplace=True)
+</code></pre>
+</div>
+
+</div>
+
+<p style="text-align:center;color:var(--muted);margin:2rem 0;font-size:.85rem;">💡 Tip: Press Ctrl+P to print this page as a PDF for offline use.</p>
+</body>
+</html>
